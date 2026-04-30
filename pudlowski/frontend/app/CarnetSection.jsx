@@ -29,25 +29,25 @@ export default function CarnetSection({ bistros = [] }) {
   }
 
   return (
-    <section style={{ background: '#0a0a0a', padding: '4rem 2rem' }}>
+    <section style={{ background: '#4e1622', padding: '4rem 2rem' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
 
         {/* En-tête */}
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '2.5rem', gap: '1rem' }}>
           <div>
-            <p style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.2em', color: '#c0392b', marginBottom: '0.6rem' }}>
+            <p style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'rgba(240,210,200,0.6)', marginBottom: '0.6rem' }}>
               Sélection Pudlowski
             </p>
-            <h2 style={{ fontFamily: 'Georgia, serif', fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', fontWeight: 400, color: '#fafaf8', margin: 0, lineHeight: 1.2 }}>
+            <h2 style={{ fontFamily: 'Georgia, serif', fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', fontWeight: 400, color: '#faf8f5', margin: 0, lineHeight: 1.2 }}>
               Mon carnet de voyage
             </h2>
-            <p style={{ fontSize: '0.82rem', color: '#6b6460', marginTop: '0.5rem' }}>
+            <p style={{ fontSize: '0.82rem', color: 'rgba(240,210,200,0.5)', marginTop: '0.5rem' }}>
               Les adresses coups de cœur, à explorer au fil de vos promenades parisiennes.
             </p>
           </div>
           <Link href="/carte" style={{
             fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.1em',
-            color: '#6b6460', whiteSpace: 'nowrap', flexShrink: 0,
+            color: 'rgba(240,210,200,0.45)', whiteSpace: 'nowrap', flexShrink: 0,
           }}>
             Carte complète →
           </Link>
@@ -177,7 +177,7 @@ export default function CarnetSection({ bistros = [] }) {
           {Array.from({ length: 20 }, (_, i) => i + 1).map(n => (
             <div key={n} style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
               <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: ARR_COLORS[n - 1] }} />
-              <span style={{ fontSize: '0.58rem', color: '#2c2c2c' }}>{n}e</span>
+              <span style={{ fontSize: '0.58rem', color: 'rgba(240,210,200,0.5)' }}>{n}e</span>
             </div>
           ))}
         </div>
