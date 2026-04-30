@@ -1,4 +1,5 @@
 import { getBistro, getAllSlugs } from '@/lib/api'
+import { MOCK_BISTROS } from '@/lib/mockBistros'
 import { notFound } from 'next/navigation'
 import BistroCard from '@/components/BistroCard'
 import StarRating from '@/components/StarRating'
@@ -44,7 +45,8 @@ export default async function BistrDetailPage({ params }) {
     bistro = await getBistro(params.slug)
   } catch (e) {
     if (e.status === 404) notFound()
-    throw e
+    bistro = MOCK_BISTROS.find(b => b.slug === params.slug) ?? null
+    if (!bistro) notFound()
   }
 
   const jsonLd = {

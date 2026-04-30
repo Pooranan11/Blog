@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { getBistros, getNearby } from '@/lib/api'
+import { MOCK_BISTROS } from '@/lib/mockBistros'
 import { ARR_COLORS, stars, priceLabel } from '@/lib/utils'
 
 const MapView = dynamic(() => import('@/components/MapView'), { ssr: false })
@@ -32,7 +33,7 @@ export default function CartePage() {
   useEffect(() => {
     getBistros({ limit: 50, sort: 'rating_desc' })
       .then(data => setBistros(data.items))
-      .catch(() => {})
+      .catch(() => setBistros(MOCK_BISTROS))
       .finally(() => setLoading(false))
   }, [])
 
@@ -90,7 +91,7 @@ export default function CartePage() {
     setUserPos(null); setPinPosition(null); setSelected(null)
     setGeoError(null); setSearchQuery(''); setSearchError(null)
     setLoading(true); setCenter([48.8566, 2.3522])
-    const data = await getBistros({ limit: 50, sort: 'rating_desc' }).catch(() => ({ items: [] }))
+    const data = await getBistros({ limit: 50, sort: 'rating_desc' }).catch(() => ({ items: MOCK_BISTROS }))
     setBistros(data.items); setLoading(false)
   }
 
