@@ -1,5 +1,6 @@
 import { getFeaturedBistros } from '@/lib/api'
 import { ARTICLES, CATEGORIES, COMMENTAIRES, LIVRES } from '@/lib/mockArticles'
+import { MOCK_BISTROS } from '@/lib/mockBistros'
 import BistroCard from '@/components/BistroCard'
 import SearchBar from '@/components/SearchBar'
 import NearbySection from './NearbySection'
@@ -148,8 +149,9 @@ export default async function HomePage() {
   try {
     featuredBistros = await getFeaturedBistros()
   } catch {
-    // API indisponible
+    // API indisponible — données mock utilisées en fallback
   }
+  const carnetBistros = featuredBistros.length > 0 ? featuredBistros : MOCK_BISTROS
 
   const featuredArticles = ARTICLES.filter(a => a.featured)
   const latestArticles = ARTICLES.filter(a => !a.featured)
@@ -366,7 +368,7 @@ export default async function HomePage() {
       </section>
 
       {/* ── CARNET DE VOYAGE ── */}
-      <CarnetSection bistros={featuredBistros} />
+      <CarnetSection bistros={carnetBistros} />
 
       {/* ── COUPS DE CŒUR BISTROTS ── */}
       {featuredBistros.length > 0 && (
