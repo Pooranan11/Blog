@@ -28,8 +28,6 @@ export default function CarnetSection({ bistros = [] }) {
     }
   }
 
-  if (!bistros.length) return null
-
   return (
     <section style={{ background: '#0d0d0d', padding: '4rem 2rem' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
