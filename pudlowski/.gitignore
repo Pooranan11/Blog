@@ -4,9 +4,13 @@ frontend/.next/
 frontend/.env*.local
 
 # Python
-backend/__pycache__/
-backend/*.pyc
+**/__pycache__/
+**/*.pyc
 backend/.env
+
+# Env
+.env
+.env.local
 
 # OS
 .DS_Store
