@@ -72,12 +72,12 @@ export default function CarnetSection({ bistros = [] }) {
             />
           </div>
 
-          {/* ── SIDEBAR ── */}
-          <div style={{ display: 'flex', flexDirection: 'column', background: '#0d0d0d' }}>
+          {/* ── SIDEBAR ivoire ── */}
+          <div style={{ display: 'flex', flexDirection: 'column', background: '#f8f5f0' }}>
 
             {/* Header */}
             <div style={{ padding: '1rem 1.25rem 0.75rem', flexShrink: 0 }}>
-              <p style={{ fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.15em', color: '#3a3a3a', margin: 0 }}>
+              <p style={{ fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.15em', color: '#a09890', margin: 0 }}>
                 {bistros.length} adresses
               </p>
             </div>
@@ -95,11 +95,12 @@ export default function CarnetSection({ bistros = [] }) {
                     onClick={() => handleItemClick(b)}
                     style={{
                       padding: '0.85rem 1.25rem',
-                      borderLeft: `2px solid ${isActive ? color : 'transparent'}`,
-                      background: isActive ? 'rgba(255,255,255,0.03)' : 'transparent',
+                      borderLeft: `3px solid ${isActive ? color : 'transparent'}`,
+                      background: isActive ? '#fff' : 'transparent',
                       cursor: 'pointer',
                       transition: 'background 0.15s, border-color 0.15s',
-                      borderBottom: i < bistros.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none',
+                      borderBottom: i < bistros.length - 1 ? '1px solid #f0ece6' : 'none',
+                      boxShadow: isActive ? '0 2px 8px rgba(0,0,0,0.05)' : 'none',
                     }}
                   >
                     {/* Nom */}
@@ -111,7 +112,7 @@ export default function CarnetSection({ bistros = [] }) {
                       }} />
                       <p style={{
                         fontFamily: 'Georgia, serif', fontSize: '0.85rem',
-                        color: isActive ? '#fafaf8' : '#6b6460',
+                        color: isActive ? '#1a1a1a' : '#6b6460',
                         margin: 0, lineHeight: 1.3,
                         overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                         flex: 1, transition: 'color 0.15s',
@@ -121,7 +122,7 @@ export default function CarnetSection({ bistros = [] }) {
                     </div>
 
                     {/* Meta */}
-                    <p style={{ fontSize: '0.67rem', color: '#2c2c2c', margin: '0.2rem 0 0 1.35rem' }}>
+                    <p style={{ fontSize: '0.67rem', color: '#a09890', margin: '0.2rem 0 0 1.35rem' }}>
                       {b.arrondissement}e · {b.cuisine_type}
                     </p>
 
@@ -130,14 +131,14 @@ export default function CarnetSection({ bistros = [] }) {
                       <div style={{ marginTop: '0.65rem', marginLeft: '1.35rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                         <span style={{ fontSize: '0.75rem', color: '#c0392b' }}>
                           {stars(b.rating)}
-                          <span style={{ color: '#3a3a3a', fontSize: '0.65rem', marginLeft: '0.4rem' }}>{b.rating}/5</span>
+                          <span style={{ color: '#a09890', fontSize: '0.65rem', marginLeft: '0.4rem' }}>{b.rating}/5</span>
                         </span>
                         {b.address && (
                           <p style={{ fontSize: '0.68rem', color: '#6b6460', margin: 0, lineHeight: 1.5 }}>{b.address}</p>
                         )}
                         {b.description && (
                           <p style={{
-                            fontSize: '0.67rem', color: '#4a4a4a', margin: 0,
+                            fontSize: '0.67rem', color: '#6b6460', margin: 0,
                             lineHeight: 1.5, fontStyle: 'italic',
                             display: '-webkit-box', WebkitLineClamp: 2,
                             WebkitBoxOrient: 'vertical', overflow: 'hidden',
@@ -162,7 +163,7 @@ export default function CarnetSection({ bistros = [] }) {
             <div style={{ padding: '0.85rem 1.25rem', flexShrink: 0 }}>
               <Link href="/bistros" style={{
                 fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em',
-                color: '#3a3a3a', display: 'flex', alignItems: 'center', gap: '0.4rem',
+                color: '#a09890', display: 'flex', alignItems: 'center', gap: '0.4rem',
               }}>
                 <span style={{ color: '#c0392b' }}>→</span>
                 Voir toutes les adresses
