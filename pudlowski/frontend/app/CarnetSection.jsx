@@ -29,14 +29,7 @@ export default function CarnetSection({ bistros = [] }) {
   }
 
   return (
-    <section style={{
-      background: [
-        'radial-gradient(100% 100% at 100% 0, #96281b 4%, #f0d9c0 4% 14%, #96281b 14% 24%, #f0d9c0 22% 34%, #96281b 34% 44%, #f0d9c0 44% 56%, #96281b 56% 66%, #f0d9c0 66% 76%, #96281b 76% 86%, #f0d9c0 86% 96%, #0008 96%, #0000)',
-        'radial-gradient(100% 100% at 0 100%, #0000, #0008 4%, #f0d9c0 4% 14%, #96281b 14% 24%, #f0d9c0 22% 34%, #96281b 34% 44%, #f0d9c0 44% 56%, #96281b 56% 66%, #f0d9c0 66% 76%, #96281b 76% 86%, #f0d9c0 86% 96%, #96281b 96%) #96281b',
-      ].join(', '),
-      backgroundSize: '20px 20px',
-      padding: '4rem 2rem',
-    }}>
+    <section style={{ background: '#4e1622', padding: '4rem 2rem' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
 
         {/* En-tête */}
