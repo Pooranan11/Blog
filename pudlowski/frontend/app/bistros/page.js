@@ -1,4 +1,5 @@
 import { getBistros } from '@/lib/api'
+import { MOCK_BISTROS } from '@/lib/mockBistros'
 import BistroCard from '@/components/BistroCard'
 import BistroPagination from './BistroPagination'
 import BistroFilters from './BistroFilters'
@@ -14,23 +15,34 @@ const CUISINE_OPTIONS = [
   'Bistronomique', 'Café parisien',
 ]
 
-export default async function BistrListPage({ searchParams }) {
+function applyMockFilters(bistros, params) {
+  let list = [...bistros]
+  if (params.arrondissement) list = list.filter(b => b.arrondissement === Number(params.arrondissement))
+  if (params.cuisine_type)   list = list.filter(b => b.cuisine_type === params.cuisine_type)
+  if (params.price_range)    list = list.filter(b => b.price_range === Number(params.price_range))
+  if (params.rating_min)     list = list.filter(b => b.rating >= Number(params.rating_min))
+  if (params.sort === 'name_asc') list.sort((a, b) => a.name.localeCompare(b.name))
+  else list.sort((a, b) => b.rating - a.rating)
+  return { items: list, total: list.length, page: 1, pages: 1 }
+}
+
+export default async function BistroListPage({ searchParams }) {
   const page = parseInt(searchParams?.page || '1', 10)
   const params = {
     page,
     limit: 20,
     arrondissement: searchParams?.arrondissement || undefined,
-    cuisine_type: searchParams?.cuisine_type || undefined,
-    price_range: searchParams?.price_range || undefined,
-    rating_min: searchParams?.rating_min || undefined,
-    sort: searchParams?.sort || 'rating_desc',
+    cuisine_type:   searchParams?.cuisine_type   || undefined,
+    price_range:    searchParams?.price_range    || undefined,
+    rating_min:     searchParams?.rating_min     || undefined,
+    sort:           searchParams?.sort           || 'rating_desc',
   }
 
-  let data = { items: [], total: 0, page: 1, pages: 1 }
+  let data
   try {
     data = await getBistros(params)
   } catch {
-    // API indisponible
+    data = applyMockFilters(MOCK_BISTROS, params)
   }
 
   return (

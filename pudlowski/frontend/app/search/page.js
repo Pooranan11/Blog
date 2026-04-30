@@ -1,4 +1,5 @@
 import { searchBistros } from '@/lib/api'
+import { MOCK_BISTROS } from '@/lib/mockBistros'
 import BistroCard from '@/components/BistroCard'
 import SearchBar from '@/components/SearchBar'
 
@@ -9,6 +10,17 @@ export function generateMetadata({ searchParams }) {
   }
 }
 
+function searchMock(q) {
+  const term = q.toLowerCase()
+  const results = MOCK_BISTROS.filter(b =>
+    b.name.toLowerCase().includes(term) ||
+    b.cuisine_type.toLowerCase().includes(term) ||
+    b.quartier.toLowerCase().includes(term) ||
+    b.description?.toLowerCase().includes(term)
+  )
+  return { results, total: results.length, query: q }
+}
+
 export default async function SearchPage({ searchParams }) {
   const q = searchParams?.q || ''
   let data = { results: [], total: 0, query: q }
@@ -17,7 +29,7 @@ export default async function SearchPage({ searchParams }) {
     try {
       data = await searchBistros(q)
     } catch {
-      // API indisponible
+      data = searchMock(q)
     }
   }
 
@@ -29,7 +41,7 @@ export default async function SearchPage({ searchParams }) {
           {q ? `Recherche : "${q}"` : 'Rechercher un bistrot'}
         </h1>
 
-        <div style={{ marginBottom: '2rem' }}>
+        <div style={{ marginBottom: '2rem', color: '#0a0a0a' }}>
           <SearchBar initialValue={q} />
         </div>
 
