@@ -5,6 +5,7 @@ import SearchBar from '@/components/SearchBar'
 import NearbySection from './NearbySection'
 import NewsletterForm from './NewsletterForm'
 import CategoryTabs from './CategoryTabs'
+import CarnetSection from './CarnetSection'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -363,6 +364,9 @@ export default async function HomePage() {
           </aside>
         </div>
       </section>
+
+      {/* ── CARNET DE VOYAGE ── */}
+      <CarnetSection bistros={featuredBistros} />
 
       {/* ── COUPS DE CŒUR BISTROTS ── */}
       {featuredBistros.length > 0 && (

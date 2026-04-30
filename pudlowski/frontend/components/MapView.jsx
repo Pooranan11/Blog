@@ -76,14 +76,14 @@ export default function MapView({
     markersRef.current.forEach(m => m.remove())
     markersRef.current = []
 
-    const icon = L.divIcon({
-      className: '',
-      html: `<div style="width:11px;height:11px;background:#c0392b;border-radius:50%;border:2px solid white;box-shadow:0 1px 5px rgba(0,0,0,.4)"></div>`,
-      iconSize: [11, 11], iconAnchor: [5, 5], popupAnchor: [0, -8],
-    })
-
     list.forEach(b => {
       if (!b.latitude || !b.longitude) return
+      const color = ARR_COLORS[(b.arrondissement || 1) - 1]
+      const icon = L.divIcon({
+        className: '',
+        html: `<div style="width:13px;height:13px;background:${color};border-radius:50%;border:2.5px solid white;box-shadow:0 2px 8px rgba(0,0,0,.4)"></div>`,
+        iconSize: [13, 13], iconAnchor: [6, 6], popupAnchor: [0, -10],
+      })
       const marker = L.marker([b.latitude, b.longitude], { icon })
       marker.bindPopup(popupHtml(b), { maxWidth: 250, minWidth: 230 })
       marker.on('click', () => onMarkerClickRef.current?.(b))
@@ -102,7 +102,7 @@ export default function MapView({
     }
   }
 
-  // ── 1. Init carte (une seule fois) ────────────────────────────────────────
+  // ── 1. Init carte ────────────────────────────────────────────────────────
   useEffect(() => {
     if (!containerRef.current) return
     let cancelled = false
@@ -120,7 +120,7 @@ export default function MapView({
       lRef.current   = L
 
       L.control.zoom({ position: 'bottomright' }).addTo(map)
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
         attribution: '© <a href="https://openstreetmap.org">OSM</a> © <a href="https://carto.com">CARTO</a>',
         maxZoom: 19,
       }).addTo(map)
